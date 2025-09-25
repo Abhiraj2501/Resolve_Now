@@ -1,0 +1,5 @@
+/* Move styles.css to css folder for better organization */
+/* This file can be used for additional custom styles if needed */
+
+/* Import main styles */
+@import url('../styles.css');

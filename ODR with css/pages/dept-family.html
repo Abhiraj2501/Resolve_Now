@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Department - ResolveNOW</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="../index.html"><h2>ResolveNOW</h2></a>
+            </div>
+            <div class="nav-menu">
+                <span style="color: var(--medium-gray); font-weight: 500;">Family Department</span>
+                <a href="dept-selector.html" style="color: var(--teal); text-decoration: none;">Back to Departments</a>
+                <a href="#" onclick="logout()" class="btn-secondary">Sign Out</a>
+            </div>
+        </div>
+    </nav>
+
+    <div style="margin-top: 80px; padding: 40px 24px; max-width: 1400px; margin-left: auto; margin-right: auto;">
+        <div style="margin-bottom: 40px;">
+            <h1 style="color: var(--deep-blue); font-size: 32px; font-weight: 700; margin-bottom: 8px;">Family Department Dashboard</h1>
+            <p style="color: var(--medium-gray);">Manage family disputes and domestic conflicts</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-bottom: 40px;">
+            <div class="stat-card">
+                <div class="stat-number" id="totalCases">0</div>
+                <div>Total Cases</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="pendingCases">0</div>
+                <div>Pending Cases</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="activeCases">0</div>
+                <div>Active Cases</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="resolvedCases">0</div>
+                <div>Resolved Cases</div>
+            </div>
+        </div>
+
+        <div class="cases-table">
+            <div style="padding: 24px 24px 0;">
+                <h3>Family Disputes</h3>
+                <p style="color: var(--medium-gray); margin-top: 4px; font-size: 14px;">Review and manage family-related cases</p>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Case ID</th>
+                        <th>Petitioner</th>
+                        <th>Respondent</th>
+                        <th>Issue Type</th>
+                        <th>Status</th>
+                        <th>Date Filed</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="casesTableBody">
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 48px 24px; color: var(--medium-gray);">
+                            <div style="font-size: 48px; margin-bottom: 16px; opacity: 0.5;">👨👩👧👦</div>
+                            <div style="font-size: 16px; font-weight: 500; margin-bottom: 8px;">No family cases found</div>
+                            <div style="font-size: 14px;">Family disputes will appear here when submitted</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function loadDepartmentCases() {
+            const allCases = JSON.parse(localStorage.getItem('departmentCases') || '[]');
+            const familyCases = allCases.filter(c => c.type === 'family');
+            
+            const tbody = document.getElementById('casesTableBody');
+            
+            if (familyCases.length === 0) return;
+
+            tbody.innerHTML = '';
+            
+            familyCases.forEach(case_ => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td style="font-weight: 600; color: var(--deep-blue);">${case_.id}</td>
+                    <td>${case_.submittedBy}</td>
+                    <td>${case_.otherParty}</td>
+                    <td><span style="background: rgba(44, 165, 141, 0.1); color: var(--teal); padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 600;">Family</span></td>
+                    <td><span class="status-badge status-${case_.status.toLowerCase()}">${case_.status}</span></td>
+                    <td style="color: var(--medium-gray);">${new Date(case_.submittedAt).toLocaleDateString()}</td>
+                    <td>
+                        <button onclick="reviewCase('${case_.id}')" style="background: none; border: none; color: var(--teal); cursor: pointer; font-weight: 500;">Review</button>
+                        <button onclick="assignCase('${case_.id}')" style="background: none; border: none; color: var(--deep-blue); cursor: pointer; font-weight: 500; margin-left: 8px;">Assign</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            document.getElementById('totalCases').textContent = familyCases.length;
+            document.getElementById('pendingCases').textContent = familyCases.filter(c => c.status === 'Pending').length;
+            document.getElementById('activeCases').textContent = familyCases.filter(c => c.status === 'Active').length;
+            document.getElementById('resolvedCases').textContent = familyCases.filter(c => c.status === 'Resolved').length;
+        }
+
+        function reviewCase(caseId) {
+            window.location.href = `case-details.html?id=${caseId}&dept=family`;
+        }
+
+        function assignCase(caseId) {
+            const mediator = prompt('Enter mediator name to assign:');
+            if (mediator) {
+                alert(`Case ${caseId} assigned to ${mediator}`);
+                updateCaseStatus(caseId, 'Active');
+            }
+        }
+
+        function updateCaseStatus(caseId, newStatus) {
+            const allCases = JSON.parse(localStorage.getItem('departmentCases') || '[]');
+            const caseIndex = allCases.findIndex(c => c.id === caseId);
+            if (caseIndex !== -1) {
+                allCases[caseIndex].status = newStatus;
+                localStorage.setItem('departmentCases', JSON.stringify(allCases));
+                loadDepartmentCases();
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            window.location.href = 'login.html';
+        }
+
+        loadDepartmentCases();
+    </script>
+</body>
+</html>

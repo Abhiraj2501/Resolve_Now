@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResolveNOW - AI-Powered Online Dispute Resolution</title>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+      // Apply saved theme ASAP to avoid flash of wrong theme
+      (function(){
+        try {
+          var m = localStorage.getItem('darkMode');
+          document.documentElement.setAttribute('data-theme', m === 'true' ? 'dark' : 'light');
+        } catch(e) {}
+      })();
+    </script>
+    
+    <!-- Firebase Setup -->
+    <script type="module">
+      // Import the functions you need from the SDKs you need
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+      import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-analytics.js";
+      import { getAuth } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+      import { getFirestore } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+      // Your web app's Firebase configuration
+      const firebaseConfig = {
+        apiKey: "AIzaSyBNwp5thct3p_B3DsKX-dke-lcitWZ-rB4",
+        authDomain: "resolveai-a9866.firebaseapp.com",
+        projectId: "resolveai-a9866",
+        storageBucket: "resolveai-a9866.firebasestorage.app",
+        messagingSenderId: "117021225886",
+        appId: "1:117021225886:web:79abb99ccd38e5f352dc8f",
+        measurementId: "G-88KS2VGGFK"
+      };
+
+      // Initialize Firebase
+      const app = initializeApp(firebaseConfig);
+      const analytics = getAnalytics(app);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+
+      // Make Firebase services available globally
+      window.firebaseApp = app;
+      window.firebaseAuth = auth;
+      window.firebaseDB = db;
+      window.firebaseAnalytics = analytics;
+    </script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>ResolveNOW</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="#features">Features</a>
+                <a href="pages/how-it-works.html">How It Works</a>
+                <a href="pages/about.html">About</a>
+                <a href="pages/faq.html">FAQ</a>
+                <a href="pages/contact.html">Contact</a>
+                <a href="pages/login.html" class="btn-primary">Sign In</a>
+                <a href="pages/register.html" class="btn-secondary">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-blob"></div>
+        <div class="hero-blob"></div>
+        <div class="hero-blob"></div>
+        <div class="hero-content">
+            <h1>AI-Powered Dispute Resolution Platform</h1>
+            <p>Democratizing access to justice through intelligent mediation, automated case analysis, and fair resolution outcomes for everyone</p>
+            <div class="hero-buttons">
+                <a href="pages/register.html" class="btn-primary"><span>Start Your Case</span></a>
+                <a href="#how-it-works" class="btn-secondary"><span>Learn More</span></a>
+            </div>
+        </div>
+    </header>
+
+    <section class="ai-assistant-section">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 40px;">
+                <h2 style="color: var(--deep-blue); font-size: 2.5rem; margin-bottom: 16px;">🤖 AI Dispute Assistant</h2>
+                <p style="color: var(--medium-gray); font-size: 18px;">Get instant guidance on your dispute resolution options</p>
+            </div>
+            
+            <div style="max-width: 800px; margin: 0 auto; background: white; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); border: 1px solid var(--light-gray);">
+                <div id="chatbox" style="height: 400px; overflow-y: auto; padding: 24px; border-bottom: 1px solid var(--light-gray);">
+                    <div class="bot-message" style="background: white; padding: 16px; border-radius: var(--radius-md); margin-bottom: 16px; border-left: 4px solid var(--teal); box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                        <div style="font-weight: 600; color: var(--teal); margin-bottom: 8px;">🤖 AI Assistant</div>
+                        <div style="color: #1f2937; line-height: 1.6;">Welcome to ResolveNOW! I'm here to help you understand your dispute resolution options. Please describe your situation and I'll provide personalized guidance.</div>
+                    </div>
+                </div>
+                
+                <div style="padding: 24px; display: flex; gap: 12px; align-items: center;">
+                    <input id="userInput" type="text" placeholder="Describe your dispute situation..." 
+                           style="flex: 1; padding: 12px 16px; border: 2px solid var(--light-gray); border-radius: var(--radius-md); font-size: 16px; outline: none; transition: border-color 0.2s ease;"
+                           onkeypress="if(event.key==='Enter') sendMessage()">
+                    <button id="sendBtn" onclick="sendMessage()" class="btn-primary" style="padding: 12px 24px; white-space: nowrap;">Send Message</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features animated-bg">
+        <div class="container">
+            <h2 class="scroll-reveal">Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-card scroll-reveal">
+                    <div class="feature-icon">🔐</div>
+                    <h3>Secure Multi-Role Platform</h3>
+                    <p>Role-based access for individuals, legal professionals, mediators, and organizations with enterprise-grade security</p>
+                </div>
+                <div class="feature-card scroll-reveal">
+                    <div class="feature-icon">📋</div>
+                    <h3>Intelligent Case Submission</h3>
+                    <p>Guided dispute filing with smart forms, evidence management, and automated document processing</p>
+                </div>
+                <div class="feature-card scroll-reveal">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI-Powered Case Analysis</h3>
+                    <p>Advanced machine learning for case categorization, risk assessment, and outcome prediction</p>
+                </div>
+                <div class="feature-card scroll-reveal">
+                    <div class="feature-icon">💡</div>
+                    <h3>Smart Settlement Engine</h3>
+                    <p>Data-driven settlement recommendations based on case precedents and successful resolution patterns</p>
+                </div>
+                <div class="feature-card scroll-reveal">
+                    <div class="feature-icon">👥</div>
+                    <h3>AI Mediation Assistant</h3>
+                    <p>Real-time guidance for mediators with sentiment analysis, communication insights, and process optimization</p>
+                </div>
+                <div class="feature-card scroll-reveal">
+                    <div class="feature-icon">🔗</div>
+                    <h3>Immutable Case Records</h3>
+                    <p>Blockchain-secured documentation ensuring transparency, authenticity, and legal compliance</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="how-it-works animated-bg">
+        <div class="container">
+            <h2 class="scroll-reveal">How It Works</h2>
+            <div class="steps scroll-reveal">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Create Account</h3>
+                    <p>Register with your role and get verified access to the platform</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>File Your Case</h3>
+                    <p>Submit dispute details with supporting evidence and documentation</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>AI Processing</h3>
+                    <p>Advanced algorithms analyze your case and suggest optimal resolution paths</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Expert Mediation</h3>
+                    <p>Qualified mediators facilitate discussions with AI-powered insights</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <h3>Final Agreement</h3>
+                    <p>Secure digital agreements with blockchain verification and legal validity</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 ResolveNOW. Democratizing Justice Through Technology. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK removed for dummy login system -->
+    <script src="js/script.js"></script>
+    <script src="js/dark-mode.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+</html>
